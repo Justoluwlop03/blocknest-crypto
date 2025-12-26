@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Wallet & Market Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <h1 class="logo">BlockNest</h1>
+      <div class="header-controls">
+        <label class="toggle">
+          <input id="themeToggle" type="checkbox" aria-label="Toggle dark mode">
+          <span class="slider"></span>
+        </label>
+        <button id="refreshBtn" class="btn small">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="wallet-panel">
+      <div class="panel-header">
+        <h2>Wallet Dashboard</h2>
+        <div class="portfolio">
+          <div class="label">Total Balance</div>
+          <div id="totalBalance" class="balance">$0.00</div>
+        </div>
+      </div>
+
+      <form id="addAssetForm" class="card add-asset" aria-label="Add asset form">
+        <div class="form-row">
+          <input id="assetSearch" list="coinsList" placeholder="Search coin (name or symbol)" autocomplete="off">
+          <datalist id="coinsList"></datalist>
+        </div>
+        <div class="form-row">
+          <input id="assetSymbol" placeholder="Symbol (e.g. btc)" required>
+          <input id="assetAmount" type="number" min="0" step="any" placeholder="Amount" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Add / Update</button>
+          <button id="clearWalletBtn" type="button" class="btn ghost">Clear Wallet</button>
+        </div>
+      </form>
+
+      <div id="walletList" class="wallet-list">
+        <!-- asset cards injected here -->
+      </div>
+
+      <div class="small-actions">
+        <button id="openSend" class="btn outline">Send</button>
+        <button id="openReceive" class="btn outline">Receive</button>
+      </div>
+    </section>
+
+    <section class="market-panel">
+      <div class="panel-header">
+        <h2>Market Tracker</h2>
+        <div class="market-controls">
+          <input id="marketSearch" placeholder="Search coins...">
+          <select id="marketFilter">
+            <option value="top">Top 100</option>
+            <option value="gainers">Top Gainers</option>
+            <option value="losers">Top Losers</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="marketList" class="market-list">
+        <!-- market cards injected here -->
+      </div>
+
+      <div class="watchlist-panel card">
+        <h3>Watchlist</h3>
+        <div id="watchlist" class="watchlist">
+          <!-- watchlist items -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">Built with · Blocknest side app · Data from just_toluwlop</div>
+  </footer>
+
+  <!-- Send / Receive Modal (mock) -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="modalClose" class="modal-close" aria-label="Close">×</button>
+      <h3 id="modalTitle">Send / Receive</h3>
+      <form id="modalForm">
+        <select id="modalAsset"></select>
+        <input id="modalAmount" type="number" min="0" step="any" placeholder="Amount">
+        <div class="form-actions">
+          <button class="btn" type="submit">Confirm</button>
+          <button id="modalCancel" type="button" class="btn ghost">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="loading" class="loading" hidden>Loading…</div>
+
+  <script src="app.js" defer></script>
+</body>
+
+</html>

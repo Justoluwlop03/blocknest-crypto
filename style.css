@@ -1,0 +1,399 @@
+/* Modern responsive styles for Crystal Wallet */
+:root {
+	--bg: #0f1724;
+	--panel: #0b1220;
+	--muted: #94a3b8;
+	--accent: #6ee7b7;
+	--danger: #ff6b6b;
+	--glass: rgba(255, 255, 255, 0.03);
+	--card-radius: 12px;
+	--transition: 220ms cubic-bezier(.2, .8, .2, 1);
+}
+
+* {
+	box-sizing: border-box
+}
+
+html,
+body {
+	height: 100%
+}
+
+body {
+	margin: 0;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: linear-gradient(180deg, #071024 0%, #071827 60%);
+	color: #e6eef6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+	max-width: 1200px;
+	padding: 16px;
+	margin: 0 auto
+}
+
+/* Header */
+.app-header {
+	top: 0;
+	position: sticky;
+	z-index: 100;
+	backdrop-filter: blur(6px);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.header-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 0
+}
+
+.logo {
+	margin: 0;
+	font-size: 1.2rem;
+	letter-spacing: 0.6px
+}
+
+.header-controls {
+	display: flex;
+	gap: 12px;
+	align-items: center
+}
+
+/* Toggle */
+.toggle {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 26px
+}
+
+.toggle input {
+	display: none
+}
+
+.slider {
+	position: absolute;
+	inset: 0;
+	background: rgba(255, 255, 255, 0.06);
+	border-radius: 18px;
+	transition: var(--transition)
+}
+
+.slider:before {
+	content: "";
+	position: absolute;
+	height: 20px;
+	width: 20px;
+	border-radius: 50%;
+	left: 3px;
+	top: 3px;
+	background: #fff;
+	transform: translateX(0);
+	transition: var(--transition)
+}
+
+.toggle input:checked+.slider {
+	background: var(--accent)
+}
+
+.toggle input:checked+.slider:before {
+	transform: translateX(18px);
+	background: #042018
+}
+
+/* Buttons */
+.btn {
+	background: var(--accent);
+	color: #042018;
+	border: 0;
+	padding: 8px 12px;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: var(--transition);
+	font-weight: 600
+}
+
+.btn.small {
+	padding: 6px 10px
+}
+
+.btn.ghost {
+	background: transparent;
+	color: var(--muted);
+	border: 1px solid rgba(255, 255, 255, 0.04)
+}
+
+.btn.outline {
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	color: var(--muted)
+}
+
+.btn:hover {
+	transform: translateY(-2px)
+}
+
+/* Layout */
+.main-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+	padding: 18px 0
+}
+
+.wallet-panel,
+.market-panel {
+	background: var(--panel);
+	padding: 14px;
+	border-radius: var(--card-radius);
+	box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6)
+}
+
+.panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 10px
+}
+
+.portfolio {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end
+}
+
+.balance {
+	font-size: 1.4rem;
+	font-weight: 700
+}
+
+.label {
+	color: var(--muted);
+	font-size: 0.82rem
+}
+
+.card {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+	padding: 12px;
+	border-radius: 10px
+}
+
+.add-asset .form-row {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 8px
+}
+
+.add-asset input {
+	flex: 1;
+	padding: 10px;
+	border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.03);
+	background: transparent;
+	color: inherit
+}
+
+.form-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end
+}
+
+.wallet-list {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 10px;
+	margin-top: 12px
+}
+
+.asset-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px;
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.asset-left {
+	display: flex;
+	align-items: center;
+	gap: 10px
+}
+
+.asset-logo {
+	width: 40px;
+	height: 40px;
+	border-radius: 8px;
+	background: var(--glass);
+	display: flex;
+	align-items: center;
+	justify-content: center
+}
+
+.asset-meta {
+	min-width: 0
+}
+
+.asset-name {
+	font-weight: 700
+}
+
+.asset-symbol {
+	color: var(--muted);
+	font-size: 0.85rem
+}
+
+.asset-right {
+	text-align: right
+}
+
+.asset-actions {
+	display: flex;
+	gap: 8px;
+	margin-left: 12px
+}
+
+.market-list {
+	display: grid;
+	grid-template-columns: repeat(1, 1fr);
+	gap: 10px
+}
+
+.market-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px;
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.02);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(0, 0, 0, 0.02))
+}
+
+.price {
+	font-weight: 700
+}
+
+.change-up {
+	color: #65c466
+}
+
+.change-down {
+	color: var(--danger)
+}
+
+.watchlist-panel {
+	margin-top: 14px
+}
+
+.watchlist-item {
+	display: flex;
+	justify-content: space-between;
+	padding: 6px 8px;
+	border-radius: 6px;
+	border: 1px solid rgba(255, 255, 255, 0.02);
+	margin-bottom: 6px
+}
+
+.small-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 12px
+}
+
+.modal {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(3, 7, 18, 0.6);
+	opacity: 0;
+	pointer-events: none;
+	transition: var(--transition)
+}
+
+.modal[aria-hidden="false"] {
+	opacity: 1;
+	pointer-events: auto
+}
+
+.modal-content {
+	background: var(--panel);
+	padding: 18px;
+	border-radius: 12px;
+	min-width: 280px
+}
+
+.modal-close {
+	position: absolute;
+	right: 20px;
+	top: 18px;
+	background: transparent;
+	border: 0;
+	color: var(--muted);
+	font-size: 22px;
+	cursor: pointer
+}
+
+.loading {
+	position: fixed;
+	right: 18px;
+	bottom: 18px;
+	background: #071827;
+	padding: 8px 12px;
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+/* Responsive */
+@media(min-width:880px) {
+	.main-grid {
+		grid-template-columns: 420px 1fr
+	}
+
+	.market-list {
+		grid-template-columns: repeat(2, 1fr)
+	}
+
+	.wallet-list {
+		grid-template-columns: 1fr
+	}
+}
+
+@media(min-width:1100px) {
+	.market-list {
+		grid-template-columns: repeat(3, 1fr)
+	}
+}
+
+/* Light theme helper */
+body.light {
+	--bg: #f6f8fb;
+	--panel: #ffffff;
+	--muted: #51606f;
+	--accent: #2dd4bf;
+	--danger: #e45757;
+	color: #05232b
+}
+
+body.light .logo {
+	color: #05232b
+}
+
+/* Small helpers */
+.muted {
+	color: var(--muted)
+}
+
+.symbol {
+	font-weight: 600
+}
+
+.arrow {
+	font-size: 0.9rem;
+	margin-left: 6px
+}
